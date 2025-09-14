@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="pl">
+	<head>
+	  <meta charset="UTF-8">
+	  <meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>B/S/H</title>
+		  <style>
+				body {
+				  margin: 0;
+				  padding: 0;
+				  background-color: white;
+				  font-family: 'Noto Sans';
+				  min-height: 100vh;
+				  display: flex;
+				  flex-direction: column;
+				  font-style: normal;
+				}
+				body.rebus-active {
+				  display: block !important; 
+				  height: auto !important;   
+				}
+				#header {
+				  font-family:'Noto Sans', sans-serif;
+				  text-align: right;
+				  padding: 20px;
+				  font-weight: bold;
+				  font-size: 44px;
+				  color: black;
+				  font-style: normal;
+				  background-color: #ff6840;
+				}
+				#languageSwitcher {
+				  position: absolute;
+				  top: 20px;
+				  left: 20px;
+				  z-index: 1000;
+				}
+				#languageSwitcher img {
+				  width: 30px;
+				  height: 24px;
+				  margin-right: 10px;
+				  cursor: pointer;
+				  object-fit: cover; 
+				  border-radius: 3px;
+				}
+				#menu {
+				  flex-grow: 1;
+				  display: flex;
+				   flex-wrap: wrap;
+				  justify-content: center;
+				  align-items: center;
+				  gap: 40px;
+				   padding: 40px;
+				  
+				  background-color: #ffffff;
+				}
+				@media (max-width: 640px) {
+				  .box {
+					width: 90vw;
+					height: 180px;
+					font-size: 14px;
+				  }
+				  #menu {
+					flex-direction: column;
+					gap: 20px;
+					padding: 20px 0;
+				  }
+				}
+				.box {
+				  width: 20vw;      
+				  max-width: 300px;  
+				  aspect-ratio: 1/1;
+				  background-size: cover;
+				  background-position: center;
+				  color: white;
+				  display: flex;
+				  align-items: center;
+				  justify-content: center;
+				  cursor: pointer;
+				  font-weight: bold;
+				  font-size: 16px;
+				  border-radius: 10px;
+				  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+				  text-shadow: 1px 1px 4px black;
+				}
+				.box:hover {
+				  transform: scale(1.05);
+				  transition: 0.2s;
+				}
+				.quiz-box {
+				  background-image: url('https://i.ibb.co/fYwqjcg8/Quiz-grafika-HPC.png');
+				}
+				.fortune-box {
+				  background-image: url('https://i.ibb.co/v6bLvyJL/Daily-HPC-reminder-grafika-HPC.png');
+				}
+				.rebus-box {
+				  background-image: url('https://i.ibb.co/JWfzx8yK/Rebus-grafika-HPC.png');
+				}
+				#content {
+				  padding-top: 0px;
+				  padding-bottom: 30px;
+				  display: block;	
+				  max-width: 100%;          
+				  margin: 0 auto;             
+				  width: 100%;                
+				  box-sizing: border-box;				  
+				}
+				.section {
+				  display: none;
+				}
+				#quizResult {
+			      max-width: 640px;
+				  margin: 0 auto;
+				   padding-top: 5px;
+				  text-align: center;
+				  font-size: 20px;
+				}
+				#quizResult img {
+				  width: 100%;
+				  max-width: 600px;
+				  height: auto;
+				  margin-top: 0;
+				  border-radius: 20px;
+				  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+				}
+				#quizResult .desc {
+				  margin-top: 0;
+				  font-size: 20px;
+				  line-height: 1.45;
+				}
+				#fortune {
+				  display: flex;
+				  flex-direction: column;
+				  justify-content: center;
+				  align-items: center;
+				  gap: 12px;
+				  padding: 12px;
+				  box-sizing: border-box;	 
+				}
+				body.fortune-active {
+				  overflow-y: hidden;
+				  }
+				  #fortune .fortune-inner {
+				  width: 100%;
+				  max-width: 1000px;
+				  box-sizing: border-box;
+				}
+				#fortune h2 {
+				  margin-bottom: 20px;
+				  font-size: 25px;
+				}
+				#fortuneGif {
+				  max-width: 100%; 
+				  height: auto;
+				  display: block;
+				  object-fit: contain;
+				  margin:12px 0 auto;
+				}
+				
+				label {
+				  display: block;
+				  margin: 5px 0;
+				}
+				.nav-btn {
+				  font-size: 18px;         
+				  background: white;       
+				  border: 2px solid #333;  
+				  border-radius: 50%;      
+				  width: 38px;            
+				  height: 38px;           
+				  display: flex;           
+				  align-items: center;     
+				  justify-content: center; 
+				  cursor: pointer;         
+				  transition: background 0.2s;
+				}
+				.nav-btn:hover {
+				  background: #f0f0f0;
+				}
+				#backBtn {
+				  position: absolute;
+				  top: 50px;   
+				  left: 18px;  
+				}
+				h2 {
+				  font-size: 25px; 
+			      text-align: center;
+			      margin-top: 40px;
+				}
+				#quiz { position: relative; }
+				
+				
+				#quizQuestion h3 {
+				  text-align: left;
+				  margin-bottom: 16px;
+				  font-size: 28px;
+				}
+
+								
+				#quizQuestion .quiz-actions {
+				  display: flex;
+				  justify-content: space-between; 
+				  margin-top: 16px;
+				}
+				#quizQuestion {
+				  font-size: 25px;
+				  text-align: left;
+				  max-width: 600px;
+				}
+				#quizQuestion .answers input[type="radio"] {
+				  transform: scale(1.4);   /* zmień wartość np. 1.4 → 2.0 */
+				  margin-right: 10px;      /* odstęp między kółkiem a tekstem */
+				  cursor: pointer;
+				}
+				.quiz-next, .quiz-prev {
+				  position: static;
+				  width: 42px;
+				  height: 42px;
+				  font-size: 20px;
+				}
+
+				.nav-btn:disabled {
+				  opacity: .5;
+				  cursor: not-allowed;
+				}
+				#rebusContainer {
+				  display: flex;
+				  justify-content: space-between;
+				  align-items: stretch; 
+				  margin-top: 0; 
+				  height: Auto; 
+				  min-height: 50vh;
+				  gap: 10px; 
+				}
+				#rebusHint {
+				  width: 30%;
+				  background: #f7f7f7;
+				  border-radius: 8px;
+				  padding: 15px;
+				  font-size: 18px;
+				  display: flex;
+				  align-items: center;
+				  justify-content: center;
+				  user-select: none;
+				  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+				}
+				#rebusGame {
+				  width: 70%;
+				  text-align: center;
+				  display: flex;
+				  flex-direction: column;
+				  justify-content: center;
+				  align-items: center;
+				}
+				#rebusImage {
+				  max-width: 90%;
+				  max-height: 300px; 
+				  margin-top: 30px;
+				  border-radius: 8px;
+				  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+				  object-fit: contain;
+				  margin-bottom: 20px;
+				}
+				#rebusAnswer {
+				  display: flex;
+				  flex-direction: column;
+				  gap: 12px;
+				  margin-bottom: 15px;
+				}
+
+				.rebusWord {
+				  display: flex;
+				  gap: 6px;
+				  justify-content: center;
+				}
+
+				.rebusLetter {
+				  display: inline-block;
+				  width: 28px;
+				  height: 38px;
+				  border-bottom: 2px solid black;
+				  text-align: center;
+				  font-size: 24px;
+				  text-transform: uppercase;
+				}
+				#rebusInput {
+				  padding: 8px 10px;
+				  font-size: 16px;
+				  border: 1px solid #ccc;
+				  border-radius: 6px;
+				  width: 60%;
+				  max-width: 320px;
+				}
+				#rebusCheckBtn {
+				  margin-left: 8px;
+				  padding: 8px 14px;
+				  border: none;
+				  background: #ff6840;
+				  color: white;
+				  border-radius: 6px;
+				  cursor: pointer;
+				}
+				#rebusMessage {
+				  font-size: 24px;
+				  margin-top: 15px;
+				  font-weight: bold;
+				}
+				#rebusMessage.correct {
+				  color: #2ea44f;
+				  animation: pop 0.6s ease;
+				}
+				@keyframes pop {
+				  0% { transform: scale(0.6); opacity: 0; }
+				  60% { transform: scale(1.08); opacity: 1; }
+				  100% { transform: scale(1); }
+				}
+				html, body {
+				  width: 100%;
+				 min-height: 100vh;
+				  overflow-x: hidden; 
+				  box-sizing: border-box;
+				}
+
+				body {
+				  font-size: 16px;
+				}
+				@media (max-width: 900px) {
+				  body {
+					font-size: 15px;
+				  }
+				  h2 {
+					font-size: 22px;
+				  }
+				  #quizQuestion h3 {
+					font-size: 44px;
+				  }
+				}
+
+				@media (max-width: 640px) {
+				  body {
+					font-size: 14px;
+				  }
+				  h2 {
+					font-size: 20px;
+				  }
+				  #quizQuestion h3 {
+					font-size: 40px;
+				  }
+				}
+
+				
+				@media (max-width: 900px) {
+				  #quizLayout {
+					flex-direction: column;
+					align-items: center;
+					gap: 20px;
+				  }
+
+				  #quizLeft, #quizRight {
+					width: 100%;
+					max-width: 100%;
+					justify-content: center;
+					align-items: center;
+				  }
+				#quizQuestion {
+					font-size: 45px; 
+				  }
+				  #quizSideImg {
+					max-height: 300px;
+				  }
+				}
+
+				
+				@media (max-width: 800px) {
+				  #rebusContainer {
+					flex-direction: column;
+					align-items: center;
+					height: auto;
+				  }
+
+				  #rebusHint, #rebusGame {
+					width: 100%;
+					max-width: 100%;
+				  }
+				#quizQuestion {
+					font-size: 45px;
+				  }
+				  #rebusImage {
+					max-height: 200px;
+				  }
+				}
+
+				
+				@media (max-width: 640px) {
+				  #menu {
+					flex-direction: column;
+					gap: 20px;
+					padding: 20px 0;
+				  }
+
+				  .box {
+					width: 90vw;
+					height: 180px;
+				  }
+				}
+				@media (min-width: 1600px) {
+				  
+				  #menu {
+					gap: 80px;
+					padding: 60px;     
+				  }
+
+				  
+				  .box {
+					width: 18vw;       
+					max-width: 350px;  
+					height: auto;      
+					aspect-ratio: 1 / 1;
+				  }
+				  #quizQuestion {
+					font-size: 45px; 
+				  }
+
+				 
+				  #quizSideImg {
+					max-height: 600px;
+				  }
+				  h2 {
+					font-size: 32px;
+				  }
+				}
+				@media (min-width: 1400px) {
+				  #quizLayout {
+					gap: 60px; 
+				  }
+				  #quizQuestion {
+					font-size: 45px; 
+				  }
+				  #quizSideImg {
+					max-height: 90vh; 
+				  }
+				}
+				#quizLayout {
+				  display: flex;
+				  
+				  align-items: stretch;
+				  width: 100%;
+				  gap: 20px;
+				  padding: 0 ;
+				  box-sizing: border-box;
+				  
+				}
+
+		#quizLeft {
+  flex: 2;
+  background: #fff;
+  
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+				#quizLeft .answers label {
+				  display: block;
+				  margin: 5px 0;
+				  font-size: 16px;
+				}
+
+			#quizHintBox {
+  flex: 1;
+  background: #fff;
+  
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+				#quizQuestionBox {
+				  padding: 20px;         
+				  margin: 10px;          
+				  background: #fff;      
+				  border: 2px solid #ccc;
+				  border-radius: 12px;   /
+				  flex: 1;               /
+				  min-height: 300px;    
+				}
+
+				#quizSideImg {
+				  max-width: 100%;
+				  max-height: 100%;
+				  object-fit: contain;
+			
+				}
+				#quizLayout { box-sizing: border-box; }
+				#quiz h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+		  </style>
+	</head>
+		<body>
+		  <div id="languageSwitcher">
+			<img src="https://flagcdn.com/w40/pl.png" onclick="setLanguage('pl')" title="Polski">
+			<img src="https://flagcdn.com/w40/gb.png" onclick="setLanguage('en')" title="English">
+			<img src="https://flagcdn.com/w40/de.png" onclick="setLanguage('de')" title="Deutsch">
+		  </div>
+
+		  <div id="header">B/S/H</div>
+
+		  <div id="menu">
+			<div class="box quiz-box" onclick="showSection('quiz')"><!--Quiz osobowości--></div>
+			<div class="box fortune-box" onclick="showSection('fortune')"><!--Ciastko z wróżbą--></div>
+			<div class="box rebus-box" onclick="showSection('rebus')"><!--Rebus--></div>
+		  </div>
+
+		  <button id="backBtn" onclick="goHome()" class="nav-btn">←</button>
+
+		  <div id="content">
+				<div id="quiz" class="section">
+				  <h2></h2>
+				  <div id="quizLayout">
+					<div id="quizLeft">
+					<div id="quizQuestionBox">
+					  <div id="quizQuestion"></div>
+					</div>
+					</div>
+				<div id="quizRight">
+				</div>
+				<div id="quizHintBox">
+					  <img id="quizSideImg" src="https://i.ibb.co/9SMXVYR/grafika-misie-3.png" alt="Ilustracja do quizu">
+					</div>
+				</div>
+
+				  <div id="quizResult" style="display:none;"></div>
+				</div>
+
+				<div id="fortune" class="section">
+					<h2></h2>
+				  <div id="fortuneText"></div>
+				</div>
+
+				<div id="rebus" class="section">
+				  <h2></h2>
+				  <div id="rebusContainer">
+					<div id="rebusHint">
+						<img id="rebusHintImg" src="" alt="Podpowiedź" style="max-width: 100%; border-radius: 8px;">
+					</div>
+					<div id="rebusGame">
+					  <img id="rebusImage" src="" alt="Rebus">
+					  <div id="rebusAnswer"></div>
+						<button type="button" id="rebusCheckBtn">Sprawdź</button>
+					  
+					  <div id="rebusMessage" aria-live="polite"></div>
+					</div>
+				  </div>
+				</div>
+			</div>
+
+			 <script>
+					  const fortuneGifs = [
+						  "https://i.ibb.co/cXXyv42S/Put-Customer-Happiness-Customer-focus.gif",
+						  "https://i.ibb.co/hF86LD9b/Put-Consumer-Happiness-Lets-paint.gif",
+						  "https://i.ibb.co/LDPQrDW5/Put-Customer-Happiness-Make-somene-s-day.gif",
+						  "https://i.ibb.co/whncHcr8/Live-Diversity-and-Inclusion-No-two-minds-are-the-same.gif",
+						  "https://i.ibb.co/fVJNyBZ2/Live-Diversity-and-Inclusion-Different-voices.gif",
+						  "https://i.ibb.co/DDfp8m7f/Live-Diversity-and-Inclusion-Be-someone-s-ally.gif",
+						  "https://i.ibb.co/h1gk41Xv/Leverage-Data-and-Expertise-Let-the-numbers-tell-the-story.gif",
+						  "https://i.ibb.co/C379wGHy/Leverage-Data-and-Expertise-Let-the-facts-fuel-you.gif",
+						  "https://i.ibb.co/JwZ1wdYT/Leverage-Data-and-Expertise-Harness-your-inner-expertise.gif",
+						  "https://i.ibb.co/B8jRJMy/Leverage-Data-and-Expertise-Expertise-is-your-edge.gif",
+						  "https://i.ibb.co/Y4vwvsLY/Innovate-and-Simplify-Simplify-like-a-genius.gif",
+						  "https://i.ibb.co/GLT30cF/Innovate-and-Simplify-Reimagine-Rethink.gif",
+						  "https://i.ibb.co/FqjmJW0M/Innovate-and-Simplify-Innovation-station.gif",
+						  "https://i.ibb.co/0y549SJ1/Innovate-and-Simplify-Got-a-better-way.gif",
+						  "https://i.ibb.co/ns4V36Bz/Ignite-Action-Why-wait.gif",
+						  "https://i.ibb.co/xcwWQqg/Ignite-Action-Stop-waiting.gif",
+						  "https://i.ibb.co/pr6p1Fvv/Ignite-Action-Green-light.gif",
+						  "https://i.ibb.co/QvWkg06m/Give-and-Earn-Trust-Trust-isnt-given.gif",
+						  "https://i.ibb.co/KpTFvfp5/Give-and-Earn-Trust-Teamwork-makes-dream.gif",
+						  "https://i.ibb.co/27BVfRNJ/Give-and-Earn-Trust-Speak-honestly.gif",
+						  "https://i.ibb.co/bjk2ScSG/Give-and-Earn-Trust-Open-dialogue.gif",
+						  "https://i.ibb.co/MXfT6pM/Give-and-Earn-Trust-Magic-ingredient.gif",
+						  "https://i.ibb.co/kFkLjtS/Elevate-Learning-and-Growth-The-best-never-stop.gif",
+						  "https://i.ibb.co/Gfs7Rsbj/Elevate-Learning-and-Growth-Grow-beyond.gif",
+						  "https://i.ibb.co/LdYbYCZn/Elevate-Learning-and-Growth-Every-mistake.gif",
+						  "https://i.ibb.co/z1nxJQ3/Challenge-and-Commit-Speak-up-boldly.gif",
+						  "https://i.ibb.co/vvKKtr2r/Challenge-and-Commit-Debate-with-curiosity.gif",
+						  "https://i.ibb.co/8nSNBhcT/Challenge-and-Commit-A-little-friction.gif",
+						  "https://i.ibb.co/8nSNBhcT/Challenge-and-Commit-A-little-friction.gif",
+						  "https://i.ibb.co/tTDdqG60/Achieve-Excellent-Results-Success-is-in-the-small-wins.gif",
+						  "https://i.ibb.co/Zpf22BNd/Achieve-Excellent-Results-Results-speak.gif",
+						  "https://i.ibb.co/SD0sgLQK/Achieve-Excellent-Results-Aim-high.gif",
+						  "https://i.ibb.co/gMfCqQNr/Take-Ownership-Youre-not-just-part-of-the-process.gif",
+						  "https://i.ibb.co/6cp52DxV/Take-Ownership-See-a-gap.gif",
+						  "https://i.ibb.co/BVSCr4Bf/Take-Ownership-Responsibility-isnt-a-burden.gif",
+						  "https://i.ibb.co/LDYT5L0C/Take-Ownership-Own-it-like-a-Bosch.gif",
+						  "https://i.ibb.co/VW2QbSy9/Take-Ownership-Be-the-spark.gif",
+						  "https://i.ibb.co/C5PX6x1L/Put-Customer-Happiness-Your-mission.gif",
+						  "https://i.ibb.co/bMpXNfwh/Put-Customer-Happiness-Shine-so-bright.gif",
+						  "https://i.ibb.co/fGzB4kpZ/Achieve-Excellent-Results-Excellence-doesnt-take-shortcuts.gif",
+						  "https://i.ibb.co/RprxRDd8/Live-Diversity-and-Inclusion-Invite-every-voice.gif"
+						];
+  // DANE REBUSÓW 
+					  const rebusData = {
+						pl: [
+						  { 
+						  hint: "https://i.ibb.co/W4dR442j/Lead-Work-Win-hint-po-polsku.png", 
+						  rebus: "https://i.ibb.co/gZsfGHd7/1.png", 
+						  answer: "Lead Work Win" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/bR1rmFNQ/Wskaz-wka-Give-Earn-Trust.png", 
+						  rebus: "https://i.ibb.co/nsQcvQVw/Rebus-Give-Earn-Trust.png", 
+						  answer: "Give Earn Trust" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/3mkfGMHx/Wskaz-wka-Innovate-Simplify.png", 
+						  rebus: "https://i.ibb.co/chLRGrrs/Innovate-Simplify.png", 
+						  answer: "Innovate Simplify" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/mrHx7mWH/Wskaz-wka-Put-Customer-Happiness-First-1.png", 
+						  rebus: "https://i.ibb.co/S4xJbXWt/Put-Customer-Happiness-First.png", 
+						  answer: "Put Customer Happiness First" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/HTVsHQkT/Wskaz-wka-Ignite-Action.png", 
+						  rebus: "https://i.ibb.co/210M6k31/Ignite-Action.png", 
+						  answer: "Ignite Action" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/wZPkFP68/Wskaz-wka-Achieve-Excellent-Results.png", 
+						  rebus: "https://i.ibb.co/JWnV0C2Y/Achieve-Excellent-Results.png", 
+						  answer: "Achieve Excellent Results" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/RmZFdHM/Wskaz-wka-Challenge-Commit.png", 
+						  rebus: "https://i.ibb.co/20phZhsQ/Challenge-Commit.png", 
+						  answer: "Challenge Commit" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/3yvKDLQj/Wskaz-wka-Live-Diversity-and-Inclusion.png", 
+						  rebus: "https://i.ibb.co/Xx22v8jt/Live-Diversity-and-Inclusion.png", 
+						  answer: "Live Diversity and Inclusion" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/GvZjpPyB/Wskaz-wka-Put-Customer-Success-First.png", 
+						  rebus: "https://i.ibb.co/m5Pf54YY/Put-Customer-Success-First.png", 
+						  answer: "Put Customer Success First" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/3mzsx0QC/Wskaz-wka-Take-ownership.png", 
+						  rebus: "https://i.ibb.co/JjdKnJRx/Rebus-Take-ownership.png", 
+						  answer: "Take ownership" 
+					      }
+						],
+						en: [
+						  { hint: "https://i.ibb.co/RkR63rWD/Hint-Take-ownership.png", 
+						  rebus: "https://i.ibb.co/JjdKnJRx/Rebus-Take-ownership.png", 
+						  answer: "Take ownership" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/DHpDWsLM/Hint-Give-Earn-Trust.png", 
+						  rebus: "https://i.ibb.co/nsQcvQVw/Rebus-Give-Earn-Trust.png", 
+						  answer: "Give Earn Trust" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/kvCgN4r/Hint-Innovate-Simlipfy.png", 
+						  rebus: "https://i.ibb.co/chLRGrrs/Innovate-Simplify.png", 
+						  answer: "Innovate Simplify" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/KxQtMYsB/Hint-Put-Customer-Happiness-First-1.png", 
+						  rebus: "https://i.ibb.co/S4xJbXWt/Put-Customer-Happiness-First.png", 
+						  answer: "Put Customer Happiness First" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/DP18fFgM/Hint-Ignite-Action.png", 
+						  rebus: "https://i.ibb.co/210M6k31/Ignite-Action.png", 
+						  answer: "Ignite Action" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/3y5m6MwB/Hint-Achieve-Excellent-Results.png", 
+						  rebus: "https://i.ibb.co/JWnV0C2Y/Achieve-Excellent-Results.png", 
+						  answer: "Achieve Excellent Results" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/ycMxNzzt/Hint-Challenge-Commit.png", 
+						  rebus: "https://i.ibb.co/20phZhsQ/Challenge-Commit.png", 
+						  answer: "Challenge Commit" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/BHd2mypt/Hint-Live-Diversity-and-Inclusion.jpg", 
+						  rebus: "https://i.ibb.co/Xx22v8jt/Live-Diversity-and-Inclusion.png", 
+						  answer: "Live Diversity and Inclusion" 
+						  },
+						  { 
+						  hint: "https://i.ibb.co/8nP5705g/Hint-Put-Customer-Success-First.png", 
+						  rebus: "https://i.ibb.co/m5Pf54YY/Put-Customer-Success-First.png", 
+						  answer: "Put Customer Success First" 
+						  },
+						  { hint: "https://i.ibb.co/1YfK9R7T/Hint-Lead-Work-Win.png", 
+						  rebus: "https://i.ibb.co/gZsfGHd7/1.png", 
+						  answer: "Lead Work Win" 
+						  }
+						],
+						de: [
+						  { hint: "https://example.com/de-hint1.png", rebus: "https://example.com/de-rebus1.png", answer: "Hund Haus" }
+						]
+					  };
+
+					  // ====== TŁUMACZENIA I DANE QUIZU ======
+					  const translations = {
+						pl: {
+						  //quizTitle: "Quiz osobowości",
+						  //fortuneTitle: "Twoja wróżba:",
+						  //rebusTitle: "Rebus",
+						  rebusText: "Tu pojawi się rebus…",
+						  back: "← Powrót",
+						  quizButton: "Quiz osobowości",
+						  fortuneButton: "Ciastko z wróżbą",
+						  rebusButton: "Rebus",
+						  quizQuestions: [
+							{ question: "1. Co najbardziej cenisz w swojej pracy?", answers: { A: "Zadowolenie klientów i partnerów", B: "Zaufanie i dobra atmosfera", C: "Możliwość wzięcia odpowiedzialności", D: "Osiąganie celów i wyników", E: "Upraszczanie i innowacje", F: "Analizowanie danych i faktów", G: "Nauka i rozwój", H: "Wyrażanie swojej opinii", I: "Praca w różnorodnym zespole", J: "Szybkie działanie i rezultaty" } },
+							{ question: "2. Jak zachowujesz się, gdy pojawia się trudna sytuacja?", answers: { A: "Myślę o kliencie – co będzie dla niego najlepsze.", B: "Słucham zespołu i wspólnie szukamy rozwiązania.", C: "Przejmuję inicjatywę i biorę sprawy w swoje ręce.", D: "Patrzę na cel – i działam konsekwentnie.", E: "Szukam sposobu, żeby uprościć problem.", F: "Analizuję dostępne dane i opcje.", G: "Traktuję to jako okazję do nauki.", H: "Otwarcie mówię, co uważam, i szukam decyzji.", I: "Staram się połączyć różne perspektywy.", J: "Reaguję szybko i podejmuję natychmiastowe działanie." } },
+							{ question: "3. Co sprawia Ci największą satysfakcję zawodową?", answers: { A: "Zadowolony klient lub użytkownik.", B: "Dobra współpraca i zaufanie w zespole.", C: "Uczucie, że zrobiłem/am coś ważnego i samodzielnie.", D: "Zrealizowanie ambitnego celu.", E: "Zrobienie czegoś prościej niż wcześniej.", F: "Gdy coś działa dzięki logicznemu podejściu.", G: "Kiedy uczę się czegoś nowego.", H: "Gdy mogę coś zmienić przez swoje pomysły.", I: "Widzę efekty współpracy różnych ludzi.", J: "Gdy szybko zamykam zadanie z sukcesem." } },
+							{ question: "4. Jak zazwyczaj podejmujesz decyzje?", answers: { A: "Pytam: co na to klient?", B: "Konsultuję z zespołem.", C: "Sam/a oceniam i podejmuję decyzję.", D: "Patrzę na cel i wybieram najlepszą drogę.", E: "Zmieniam podejście, jeśli widzę lepsze rozwiązanie.", F: "Korzystam z danych i analiz.", G: "Biorę pod uwagę, czego się mogę nauczyć.", H: "Dzielę się swoim zdaniem i działam zgodnie z nim.", I: "Staram się uwzględnić różne opinie.", J: "Decyduję szybko – lepiej zrobić niż czekać." } },
+							{ question: "5. Co robisz, gdy zespół nie może dojść do porozumienia?", answers: { A: "Przypominam, że klient jest najważniejszy.", B: "Staram się, żeby wszyscy czuli się wysłuchani.", C: "Przejmuję odpowiedzialność i ruszam do działania.", D: "Wskazuję na wspólny cel i skupiam się na wyniku.", E: "Proponuję inne, prostsze rozwiązanie.", F: "Przywołuję dane, które mogą pomóc rozstrzygnąć.", G: "Wykorzystuję sytuację jako lekcję zespołową.", H: "Wyrażam swoje zdanie, nawet jeśli inne.", I: "Zachęcam do połączenia różnych pomysłów.", J: "Popycham sprawy do przodu, żeby nie stały w miejscu." } },
+							{ question: "6. Jakie wyzwania lubisz najbardziej?", answers: { A: "Związane z obsługą klienta.", B: "Relacyjne, wymagające empatii.", C: "Gdy trzeba coś samodzielnie 'ogarnąć'.", D: "Wysokie cele i napięte terminy.", E: "Gdy można coś zautomatyzować lub uprościć.", F: "Gdy trzeba przeanalizować dane lub procesy.", G: "Gdy mogę się czegoś nowego nauczyć.", H: "Wymagające odwagi do wypowiedzenia się.", I: "Wymagające spojrzenia z różnych stron.", J: "Gdy trzeba działać pod presją czasu." } },
+							{ question: "7. Jak reagujesz na zmiany w firmie?", answers: { A: "Patrzę, jak wpłyną na klientów.", B: "Rozmawiam z innymi, żeby lepiej zrozumieć.", C: "Przejmuję inicjatywę i się dostosowuję.", D: "Myślę, jak najlepiej osiągnąć nowe cele.", E: "Wprowadzam uproszczenia, jeśli trzeba.", F: "Analizuję za i przeciw.", G: "Szukam możliwości rozwoju.", H: "Dzielę się swoim punktem widzenia.", I: "Staram się pogodzić różne reakcje.", J: "Od razu działam – nie lubię zwlekać." } },
+							{ question: "8. Które zdanie najlepiej do Ciebie pasuje?", answers: { A: "Klient zawsze na pierwszym miejscu.", B: "Zespół to moja siła.", C: "Jeśli nie ja, to kto?", D: "Nie odpuszczam celu.", E: "Wszystko da się zrobić prościej.", F: "Liczby nie kłamią.", G: "Każda sytuacja to szansa na rozwój.", H: "Mów, co myślisz – z szacunkiem.", I: "W różnorodności tkwi siła.", J: "Liczy się działanie, nie gadanie." } },
+							{ question: "9. Gdy pracujesz w grupie, co wnosisz do zespołu?", answers: { A: "Skupienie na kliencie.", B: "Empatię i zaufanie.", C: "Gotowość do wzięcia odpowiedzialności.", D: "Orientację na wynik.", E: "Nieszablonowe myślenie.", F: "Fakty i analizy.", G: "Wsparcie w rozwoju innych.", H: "Otwartą komunikację.", I: "Łączenie różnych stylów.", J: "Energię i tempo." } },
+							{ question: "10. Na co zwracasz uwagę w pierwszej kolejności, podejmując nowe zadanie?", answers: { A: "Jak wpłynie na klienta.", B: "Kto będzie zaangażowany.", C: "Co trzeba dowieźć.", D: "Jakie są cele i mierniki.", E: "Co można uprościć.", F: "Jakie są dane i fakty.", G: "Czego się mogę nauczyć.", H: "Czy mogę wyrazić swój głos.", I: "Jak włączyć wszystkich.", J: "Ile mam czasu i jak szybko to zrobić." } }
+						  ],
+						  results: {
+						    A: { text: "Strażnik Zadowolenia Klienta ", img : "https://i.ibb.co/ccZsHW7H/Sta-nik-zadowolenia-klienta.jpg", desc: "Brawo!!! Jesteś Strażnikiem Zadowolenia Klienta. Zawsze myślisz o konsumencie i kliencie. To twój kompas – dzięki niemu każda decyzja jest trafiona." },
+						    B: { text: "Pani Zaufania ", img :  "https://i.ibb.co/kVYH4gdp/Pan-zaufania.jpg", desc: "Brawo!!! Jesteś Panią Zaufania. Budujesz mosty, nie mury. Słuchasz, komunikujesz się szczerze i z empatią – z tobą zawsze można pogadać." },
+						    C: { text: "Kapitan Odpowiedzialność ️", img : "https://i.ibb.co/tpNnw7Lk/Kapitan-Odpowiedzialno.jpg", desc: "Brawo!!! Jesteś Kapitanem Odpowiedzialności. Nie uciekasz od wyzwań. Jeśli coś się dzieje – bierzesz sprawy w swoje ręce i dowozisz temat do końca." },
+						    D: { text: "Mistrz Wyników ️", img : "https://i.ibb.co/4RDR7Xzn/Mistrz-wynik-w.jpg", desc: "Brawo!!! Jesteś Mistrzem Wyników. Kochasz cele i wyniki. Nie odpuszczasz – z pasją zmierzasz po sukces i dbasz o jakość oraz koszty." },
+						    E: { text: "Skrótowiec Innowator ️", img : "https://i.ibb.co/8LxSKXWZ/Skr-towiec-innowator.jpg", desc: "Brawo!!! Jesteś Skrótowcem Innowatorem. Upraszczanie to twoja supermoc. Wszystko da się zrobić szybciej, lepiej, prościej – ty wiesz jak." },
+						    F: { text: "Analitix ️", img : "https://i.ibb.co/WvGSZCRc/Analitix.jpg", desc: "Brawo!!! Jesteś Analitixem. Jesteś superbohaterem decyzji opartych na danych. Zero domysłów – tylko sprawdzone informacje i analiza." },
+						    G: { text: "Mentor Rozwoju ️", img : "https://i.ibb.co/LzXRxR4G/Mentor-rozwoju.jpg", desc: "Brawo!!! Jesteś Mentorem Rozwoju. Zawsze się uczysz i rozwijasz. Dzielisz się wiedzą, inspirujesz innych i wierzysz, że nie ma rzeczy niemożliwych." },
+						    H: { text: "Głos Decyzji", img : "https://i.ibb.co/zTRWGSrS/G-os-decyzji.jpg", desc: "Brawo!!! Jesteś Głosem Decyzji. Nie boisz się mówić, co myślisz – z szacunkiem, ale stanowczo. Potem konsekwentnie działasz." },
+						    I: { text: "Integratorka Różnorodności", img : "https://i.ibb.co/kVZT3d2n/Integrator-r-norodno-ci.jpg", desc: "Brawo!!! Jesteś Integratorką Różnorodności. Dostrzegasz siłę w różnicach. Łączysz perspektywy i budujesz mocne, różnorodne zespoły." },
+						    J: { text: "Błyskawica Działania", img : "https://i.ibb.co/vx6tTBr1/B-yskawica-dzia-ania.jpg", desc: "Brawo!!! Jesteś Błyskawicą Działania. Nie znosisz opóźnień. Działasz szybko, odważnie i zawsze jesteś zorientowany/a na efekt." }
+						},
+						  
+						},
+						en: {
+						//quizTitle: "Personality Quiz",
+						//fortuneTitle: "Your Fortune:",
+						//rebusTitle: "Rebus",
+						rebusText: "Here will appear a rebus…",
+						back: "← Back",
+						quizButton: "Personality Quiz",
+						fortuneButton: "Fortune Cookie",
+						quizQuestions: [
+						  { question: "1. What do you value most in your work?", answers: { A: "Customer and partner satisfaction", B: "Trust and a positive team atmosphere", C: "The ability to take ownership", D: "Achieving goals and results", E: "Simplifying and innovating", F: "Analyzing data and facts", G: "Learning and development", H: "Expressing my opinion", I: "Working in a diverse team", J: "Fast action and quick results" } },
+						  { question: "2. How do you respond in a difficult situation?", answers: { A: "I think about what’s best for the client.", B: "I listen to the team and look for solutions together.", C: "I take the initiative and handle it myself.", D: "I focus on the goal and act accordingly.", E: "I look for ways to simplify the problem.", F: "I analyze the available data and options.", G: "I treat it as a learning opportunity.", H: "I speak up and look for a decision.", I: "I try to combine different perspectives.", J: "I act fast and take immediate steps." } },
+						  { question: "3. What brings you the most professional satisfaction?", answers: { A: "A happy client or user.", B: "Great collaboration and trust within the team.", C: "Knowing I did something important on my own.", D: "Accomplishing an ambitious goal.", E: "Doing something more efficiently than before.", F: "Seeing something work because of a logical approach.", G: "Learning something new.", H: "Making a change through my ideas.", I: "Seeing the impact of diverse collaboration.", J: "Completing a task quickly and successfully." } },
+						  { question: "4. How do you usually make decisions?", answers: { A: "I ask: What would the client think?", B: "I consult with the team.", C: "I assess the situation and decide on my own.", D: "I focus on the goal and choose the best way forward.", E: "I adapt the approach if I see a better solution.", F: "I rely on data and analysis.", G: "I consider what I can learn from it.", H: "I share my opinion and follow through.", I: "I try to include different views.", J: "I decide quickly – better to act than wait." } },
+						  { question: "5. What do you do when your team can’t agree?", answers: { A: "I remind everyone that the client comes first.", B: "I make sure everyone feels heard.", C: "I take responsibility and move things forward.", D: "I refocus the team on the common goal and outcomes.", E: "I suggest a simpler solution.", F: "I bring in data to help make the call.", G: "I treat it as a learning moment for the team.", H: "I share my view, even if it differs.", I: "I encourage combining different ideas.", J: "I push things ahead to avoid stagnation." } },
+						  { question: "6. What kind of challenges do you enjoy most?", answers: { A: "Customer service-related ones.", B: "Relationship-based ones that require empathy.", C: "Ones I can take full ownership of.", D: "High goals with tight deadlines.", E: "Challenges that involve automation or simplification.", F: "Data or process analysis tasks.", G: "Ones where I can learn something new.", H: "Ones that require speaking up.", I: "Ones that need a variety of perspectives.", J: "Time-sensitive tasks under pressure." } },
+						  { question: "7. How do you react to changes in the company?", answers: { A: "I think about how they’ll affect our clients.", B: "I talk to others to better understand.", C: "I take the lead and adapt quickly.", D: "I focus on how to meet the new goals.", E: "I look for ways to simplify where needed.", F: "I weigh the pros and cons.", G: "I look for development opportunities.", H: "I share my perspective.", I: "I try to balance different reactions.", J: "I act immediately – no time to waste." } },
+						  { question: "8. Which statement describes you best?", answers: { A: "The client always comes first.", B: "My team is my strength.", C: "If not me, then who?", D: "I never give up on the goal.", E: "Everything can be done more simply.", F: "Numbers don’t lie.", G: "Every situation is a chance to grow.", H: "Speak your mind – with respect.", I: "There’s strength in diversity.", J: "Action matters more than words." } },
+						  { question: "9. What do you bring to a team?", answers: { A: "Client focus.", B: "Empathy and trust.", C: "Willingness to take responsibility.", D: "Goal orientation.", E: "Creative, outside-the-box thinking.", F: "Facts and analysis.", G: "Support for others’ development.", H: "Open communication.", I: "The ability to connect different styles.", J: "Energy and speed." } },
+						  { question: "10. What’s the first thing you consider when starting a new task?", answers: { A: "How it will impact the client.", B: "Who will be involved.", C: "What needs to be delivered.", D: "What are the goals and metrics.", E: "What can be simplified.", F: "What data and facts are available.", G: "What I can learn from it.", H: "Whether I’ll have a voice.", I: "How to include everyone.", J: "How much time I have and how to move fast." } }
+						],
+						results: {
+						  A: { text: "Customer Satisfaction Guardian", img: "https://i.ibb.co/ccZsHW7H/Sta-nik-zadowolenia-klienta.jpg", desc: "Great job!!! You are the Customer Satisfaction Guardian. You always keep the consumer and client in mind. That’s your compass – it helps ensure every decision you make hits the mark." },
+						  B: { text: "Trust Builder", img: "https://i.ibb.co/kVYH4gdp/Pan-zaufania.jpg", desc: "Great job!!! You are the Trust Builder. You build bridges, not walls. You listen actively and communicate with honesty and empathy – with you, there’s always room for a real conversation." },
+						  C: { text: "Captain Accountability", img: "https://i.ibb.co/tpNnw7Lk/Kapitan-Odpowiedzialno.jpg", desc: "Great job!!! You are Captain Accountability. You don’t shy away from challenges. When something needs to be done, you take ownership and see it through to the end." },
+						  D: { text: "Results Master", img: "https://i.ibb.co/4RDR7Xzn/Mistrz-wynik-w.jpg", desc: "Great job!!! You are the Results Master. You love goals and outcomes. You never give up – you passionately pursue success while keeping quality and costs in check." },
+						  E: { text: "Simplifier Innovator", img: "https://i.ibb.co/8LxSKXWZ/Skr-towiec-innowator.jpg", desc: "Great job!!! You are the Simplifier Innovator. Simplifying is your superpower. You know how to make everything faster, better, and smarter." },
+						  F: { text: "Analytix", img: "https://i.ibb.co/WvGSZCRc/Analitix.jpg", desc: "Great job!!! You are Analytix. You are the superhero of data-driven decisions. No guessing – only verified information and solid analysis guide you." },
+						  G: { text: "Growth Mentor", img: "https://i.ibb.co/LzXRxR4G/Mentor-rozwoju.jpg", desc: "Great job!!! You are the Growth Mentor. You are always learning and developing. You share knowledge, inspire others, and believe nothing is impossible." },
+						  H: { text: "Voice of Decision", img: "https://i.ibb.co/zTRWGSrS/G-os-decyzji.jpg", desc: "Great job!!! You are the Voice of Decision. You are not afraid to speak your mind – respectfully but firmly – and then follow through with action." },
+						  I: { text: "Diversity Integrator", img: "https://i.ibb.co/kVZT3d2n/Integrator-r-norodno-ci.jpg", desc: "Great job!!! You are the Diversity Integrator. You see strength in differences. You bring together diverse perspectives and build strong, inclusive teams." },
+						  J: { text: "Action Lightning", img: "https://i.ibb.co/vx6tTBr1/B-yskawica-dzia-ania.jpg", desc: "Great job!!! You are Action Lightning. You have no tolerance for delays. You act fast, boldly, and are always focused on delivering results." }
+						},
+						
+						
+					  },
+					  de: {
+						//quizTitle: "Persönlichkeitsquiz",
+						//fortuneTitle: "Dein Glücksspruch:",
+						//rebusTitle: "Rebus",
+						rebusText: "Hier erscheint ein Rebus…",
+						back: "← Zurück",
+						quizButton: "Persönlichkeitsquiz",
+						fortuneButton: "Glückskeks",
+						rebusButton: "Rebus",
+						quizQuestions: [
+						  { question: "1. Was schätzt du am meisten in deiner Arbeit?", answers: { 
+							  A: "Zufriedenheit der Kunden und Partner", 
+							  B: "Vertrauen und eine gute Atmosphäre", 
+							  C: "Möglichkeit, Verantwortung zu übernehmen", 
+							  D: "Erreichung von Zielen und Ergebnissen", 
+							  E: "Vereinfachung und Innovation", 
+							  F: "Analyse von Daten und Fakten", 
+							  G: "Lernen und Entwicklung", 
+							  H: "Eigene Meinung äußern", 
+							  I: "Arbeit in einem vielfältigen Team", 
+							  J: "Schnelles Handeln und Ergebnisse" 
+						  } },
+						  { question: "2. Wie verhältst du dich in einer schwierigen Situation?", answers: { 
+							  A: "Ich denke an den Kunden – was ist für ihn das Beste?", 
+							  B: "Ich höre dem Team zu und wir suchen gemeinsam nach einer Lösung.", 
+							  C: "Ich ergreife die Initiative und kümmere mich selbst darum.", 
+							  D: "Ich schaue auf das Ziel – und handle konsequent.", 
+							  E: "Ich suche nach einer Möglichkeit, das Problem zu vereinfachen.", 
+							  F: "Ich analysiere die verfügbaren Daten und Optionen.", 
+							  G: "Ich sehe es als Lerngelegenheit.", 
+							  H: "Ich sage offen, was ich denke, und suche nach einer Entscheidung.", 
+							  I: "Ich versuche, verschiedene Perspektiven zu verbinden.", 
+							  J: "Ich reagiere schnell und handle sofort." 
+						  } },
+						  { question: "3. Was bringt dir die größte berufliche Zufriedenheit?", answers: { 
+							  A: "Ein zufriedener Kunde oder Nutzer.", 
+							  B: "Gute Zusammenarbeit und Vertrauen im Team.", 
+							  C: "Das Gefühl, etwas Wichtiges eigenständig erledigt zu haben.", 
+							  D: "Das Erreichen eines ehrgeizigen Ziels.", 
+							  E: "Etwas einfacher gemacht zu haben als zuvor.", 
+							  F: "Wenn etwas funktioniert, dank eines logischen Ansatzes.", 
+							  G: "Wenn ich etwas Neues lerne.", 
+							  H: "Wenn ich durch meine Ideen etwas verändern kann.", 
+							  I: "Wenn ich die Ergebnisse der Zusammenarbeit verschiedener Menschen sehe.", 
+							  J: "Wenn ich eine Aufgabe schnell und erfolgreich abschließe." 
+						  } },
+						  { question: "4. Wie triffst du normalerweise Entscheidungen?", answers: { 
+							  A: "Ich frage: Was würde der Kunde denken?", 
+							  B: "Ich konsultiere das Team.", 
+							  C: "Ich bewerte selbst und entscheide.", 
+							  D: "Ich schaue auf das Ziel und wähle den besten Weg.", 
+							  E: "Ich ändere den Ansatz, wenn ich eine bessere Lösung sehe.", 
+							  F: "Ich verlasse mich auf Daten und Analysen.", 
+							  G: "Ich berücksichtige, was ich daraus lernen kann.", 
+							  H: "Ich teile meine Meinung und handle danach.", 
+							  I: "Ich versuche, verschiedene Meinungen einzubeziehen.", 
+							  J: "Ich entscheide schnell – besser handeln als warten." 
+						  } },
+						  { question: "5. Was machst du, wenn dein Team sich nicht einigen kann?", answers: { 
+							  A: "Ich erinnere daran, dass der Kunde am wichtigsten ist.", 
+							  B: "Ich achte darauf, dass sich alle gehört fühlen.", 
+							  C: "Ich übernehme die Verantwortung und gehe voran.", 
+							  D: "Ich verweise auf das gemeinsame Ziel und fokussiere auf das Ergebnis.", 
+							  E: "Ich schlage eine andere, einfachere Lösung vor.", 
+							  F: "Ich bringe Daten ein, die bei der Entscheidung helfen können.", 
+							  G: "Ich nutze die Situation als Team-Lernmoment.", 
+							  H: "Ich äußere meine Meinung, auch wenn sie anders ist.", 
+							  I: "Ich ermutige dazu, verschiedene Ideen zu verbinden.", 
+							  J: "Ich treibe die Dinge voran, damit sie nicht stehenbleiben." 
+						  } },
+						  { question: "6. Welche Herausforderungen magst du am meisten?", answers: { 
+							  A: "Alles, was mit Kundenservice zu tun hat.", 
+							  B: "Zwischenmenschliche, die Empathie erfordern.", 
+							  C: "Wenn man etwas eigenständig ‚stemmen‘ muss.", 
+							  D: "Hohe Ziele und enge Fristen.", 
+							  E: "Wenn man etwas automatisieren oder vereinfachen kann.", 
+							  F: "Wenn man Daten oder Prozesse analysieren muss.", 
+							  G: "Wenn ich etwas Neues lernen kann.", 
+							  H: "Herausforderungen, die Mut zum Aussprechen erfordern.", 
+							  I: "Herausforderungen, die verschiedene Perspektiven verlangen.", 
+							  J: "Wenn man unter Zeitdruck handeln muss." 
+						  } },
+						  { question: "7. Wie reagierst du auf Veränderungen im Unternehmen?", answers: { 
+							  A: "Ich schaue, wie sie sich auf die Kunden auswirken.", 
+							  B: "Ich spreche mit anderen, um besser zu verstehen.", 
+							  C: "Ich ergreife die Initiative und passe mich an.", 
+							  D: "Ich überlege, wie ich die neuen Ziele am besten erreichen kann.", 
+							  E: "Ich führe Vereinfachungen ein, wenn nötig.", 
+							  F: "Ich analysiere Vor- und Nachteile.", 
+							  G: "Ich suche nach Entwicklungsmöglichkeiten.", 
+							  H: "Ich teile meine Sichtweise.", 
+							  I: "Ich versuche, unterschiedliche Reaktionen auszugleichen.", 
+							  J: "Ich handle sofort – ich mag kein Zögern." 
+						  } },
+						  { question: "8. Welcher Satz passt am besten zu dir?", answers: { 
+							  A: "Der Kunde steht immer an erster Stelle.", 
+							  B: "Mein Team ist meine Stärke.", 
+							  C: "Wenn nicht ich, wer dann?", 
+							  D: "Ich gebe mein Ziel niemals auf.", 
+							  E: "Alles lässt sich einfacher machen.", 
+							  F: "Zahlen lügen nicht.", 
+							  G: "Jede Situation ist eine Chance zur Entwicklung.", 
+							  H: "Sag, was du denkst – mit Respekt.", 
+							  I: "In der Vielfalt liegt die Stärke.", 
+							  J: "Handeln zählt mehr als Reden." 
+						  } },
+						  { question: "9. Was bringst du in die Teamarbeit ein?", answers: { 
+							  A: "Kundenorientierung.", 
+							  B: "Empathie und Vertrauen.", 
+							  C: "Bereitschaft, Verantwortung zu übernehmen.", 
+							  D: "Ergebnisorientierung.", 
+							  E: "Unkonventionelles Denken.", 
+							  F: "Fakten und Analysen.", 
+							  G: "Unterstützung bei der Entwicklung anderer.", 
+							  H: "Offene Kommunikation.", 
+							  I: "Die Fähigkeit, verschiedene Stile zu verbinden.", 
+							  J: "Energie und Tempo." 
+						  } },
+						  { question: "10. Worauf achtest du zuerst, wenn du eine neue Aufgabe übernimmst?", answers: { 
+							  A: "Wie sie den Kunden beeinflusst.", 
+							  B: "Wer beteiligt sein wird.", 
+							  C: "Was geliefert werden muss.", 
+							  D: "Welche Ziele und Kennzahlen es gibt.", 
+							  E: "Was man vereinfachen kann.", 
+							  F: "Welche Daten und Fakten vorhanden sind.", 
+							  G: "Was ich daraus lernen kann.", 
+							  H: "Ob ich meine Stimme einbringen kann.", 
+							  I: "Wie man alle einbezieht.", 
+							  J: "Wie viel Zeit ich habe und wie ich es schnell umsetzen kann." 
+						  } }
+						],
+							results: {
+							  A: { text: "Kundenzufriedenheits-Wächter", img: "https://i.ibb.co/ccZsHW7H/Sta-nik-zadowolenia-klienta.jpg", desc: "Super!!! Du bist der Kundenzufriedenheits-Wächter. Du denkst immer an den Verbraucher und Kunden. Das ist dein Kompass – dadurch triffst du jede Entscheidung richtig." },
+							  B: { text: "Frau Vertrauen", img: "https://i.ibb.co/kVYH4gdp/Pan-zaufania.jpg", desc: "Super!!! Du bist Frau Vertrauen. Du baust Brücken, keine Mauern. Du hörst zu, kommunizierst ehrlich und mit Empathie – mit dir kann man immer reden." },
+							  C: { text: "Kapitän Verantwortung", img: "https://i.ibb.co/tpNnw7Lk/Kapitan-Odpowiedzialno.jpg", desc: "Super!!! Du bist Kapitän Verantwortung. Du weichst Herausforderungen nicht aus. Wenn etwas ansteht, übernimmst du die Verantwortung und bringst es zu Ende." },
+							  D: { text: "Ergebnis-Meister", img: "https://i.ibb.co/4RDR7Xzn/Mistrz-wynik-w.jpg", desc: "Super!!! Du bist der Ergebnis-Meister. Du liebst Ziele und Resultate. Du gibst niemals auf – du verfolgst mit Leidenschaft den Erfolg und achtest auf Qualität und Kosten." },
+							  E: { text: "Innovativer Vereinfacher", img: "https://i.ibb.co/8LxSKXWZ/Skr-towiec-innowator.jpg", desc: "Super!!! Du bist der innovative Vereinfacher. Vereinfachung ist deine Superkraft. Alles lässt sich schneller, besser und einfacher machen – und du weißt, wie." },
+							  F: { text: "Analytix", img: "https://i.ibb.co/WvGSZCRc/Analitix.jpg", desc: "Super!!! Du bist Analytix. Du bist der Superheld datenbasierter Entscheidungen. Keine Vermutungen – nur geprüfte Informationen und Analysen leiten dich." },
+							  G: { text: "Entwicklungs-Mentor", img: "https://i.ibb.co/LzXRxR4G/Mentor-rozwoju.jpg", desc: "Super!!! Du bist der Entwicklungs-Mentor. Du lernst und entwickelst dich ständig weiter. Du teilst Wissen, inspirierst andere und glaubst, dass nichts unmöglich ist." },
+							  H: { text: "Stimme der Entscheidung", img: "https://i.ibb.co/zTRWGSrS/G-os-decyzji.jpg", desc: "Super!!! Du bist die Stimme der Entscheidung. Du scheust dich nicht zu sagen, was du denkst – mit Respekt, aber bestimmt – und handelst dann konsequent." },
+							  I: { text: "Diversitäts-Integrator", img: "https://i.ibb.co/kVZT3d2n/Integrator-r-norodno-ci.jpg", desc: "Super!!! Du bist der Diversitäts-Integrator. Du erkennst die Stärke in Unterschieden. Du verbindest Perspektiven und baust starke, vielfältige Teams auf." },
+							  J: { text: "Blitz der Handlung", img: "https://i.ibb.co/vx6tTBr1/B-yskawica-dzia-ania.jpg", desc: "Super!!! Du bist der Blitz der Handlung. Du verabscheust Verzögerungen. Du handelst schnell, mutig und bist immer auf Ergebnisse fokussiert." }
+							},					
+					  }
+					
+  };
+
+				  // ====== ZMIENNE GLOBALNE ======
+				  let currentLang = "pl";
+				  let currentQuizIndex = 0;
+				  let userAnswers = [];
+				  let fortuneResizeListener = null;
+				  let currentRebusInstance = null;
+
+				  // ====== FUNKCJE ======
+				  function setLanguage(lang) {
+					currentLang = lang;
+					const t = translations[lang];
+					document.querySelector('#quiz h2').textContent = t.quizTitle;
+					document.querySelector('#fortune h2').textContent = t.fortuneTitle;
+					document.querySelector('#rebus h2').textContent = t.rebusTitle;
+					document.getElementById('rebusText').textContent = t.rebusText;
+					document.getElementById('backBtn').textContent = t.back;
+					document.querySelector('.quiz-box').textContent = t.quizButton;
+					document.querySelector('.fortune-box').textContent = t.fortuneButton;
+					document.querySelector('.rebus-box').textContent = t.rebusButton;
+				  }
+
+				  function showSection(id) {
+					document.getElementById('menu').style.display = 'none';
+					document.getElementById('content').style.display = 'block';
+					document.getElementById('backBtn').style.display = 'block';
+					document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+					const sectionEl = document.getElementById(id);
+					sectionEl.style.display = (id === 'fortune') ? 'flex' : 'block';
+					if (id === 'quiz') startQuiz();
+					if (id === 'fortune') showFortune();
+					if (id === 'rebus') showRebus();
+				  }
+
+				  function goHome() {
+					document.getElementById('menu').style.display = 'flex';
+					document.getElementById('content').style.display = 'none';
+					document.getElementById('backBtn').style.display = 'none';
+					document.body.classList.remove('rebus-active');
+					document.body.classList.remove('fortune-active');
+					if (fortuneResizeListener) {
+					  window.removeEventListener('resize', fortuneResizeListener);
+					  fortuneResizeListener = null;
+					}
+				  }
+
+				  // ====== QUIZ ======
+				  function startQuiz() {
+					currentQuizIndex = 0;
+					userAnswers = [];
+					document.getElementById('quizResult').style.display = 'none';
+					document.getElementById('quizRight').style.display = 'block';
+					showQuizQuestion();
+					document.getElementById('quizHintBox').style.display = 'block';
+					document.getElementById('quizQuestionBox').style.display = 'block';
+				  }
+
+				  function showQuizQuestion() {
+					const q = translations[currentLang].quizQuestions[currentQuizIndex];
+					const container = document.getElementById('quizQuestion');
+					const prevDisabled = currentQuizIndex === 0 ? 'disabled' : '';
+					container.innerHTML = `
+					  <h3>${q.question}</h3>
+					  <div class="answers">
+						${Object.entries(q.answers).map(([key, val]) => `<label><input type="radio" name="answer" value="${key}"> ${val}</label>`).join('')}
+					  </div>
+					  <div class="quiz-actions">
+						<button onclick="prevQuestion()" class="nav-btn quiz-prev" aria-label="Poprzednie pytanie" ${prevDisabled}>←</button>
+						<button onclick="submitAnswer()" class="nav-btn quiz-next" aria-label="Następne pytanie">→</button>
+					  </div>
+					`;
+					const prevVal = userAnswers[currentQuizIndex];
+					if (prevVal) {
+					  const prevInput = container.querySelector(`input[name="answer"][value="${prevVal}"]`);
+					  if (prevInput) prevInput.checked = true;
+					}
+				  }
+
+				  function submitAnswer() {
+					const selected = document.querySelector('input[name="answer"]:checked');
+					if (!selected) return;
+					userAnswers[currentQuizIndex] = selected.value;
+					if (currentQuizIndex < translations[currentLang].quizQuestions.length - 1) {
+					  currentQuizIndex++;
+					  showQuizQuestion();
+					} else showQuizResult();
+				  }
+
+				  function prevQuestion() {
+					if (currentQuizIndex === 0) return;
+					const selected = document.querySelector('input[name="answer"]:checked');
+					if (selected) userAnswers[currentQuizIndex] = selected.value;
+					currentQuizIndex--;
+					showQuizQuestion();
+				  }
+
+				  function showQuizResult() {
+					const resultCounts = userAnswers.reduce((acc, val) => {
+					  if (!val) return acc;
+					  acc[val] = (acc[val] || 0) + 1;
+					  return acc;
+					}, {});
+					const mostCommon = Object.entries(resultCounts).sort((a,b) => b[1] - a[1])[0][0];
+					const resultObj = translations[currentLang].results[mostCommon];
+					document.getElementById('quizQuestion').innerHTML = '';
+					const resultDiv = document.getElementById('quizResult');
+					const desc = (resultObj && resultObj.desc) ? resultObj.desc : "";
+					resultDiv.innerHTML = `<p><strong>${resultObj.text}</strong></p><img src="${resultObj.img}" alt="result">${desc ? `<p class="desc">${desc}</p>` : ``}`;
+					resultDiv.style.display = 'block';
+					document.getElementById('quizHintBox').style.display = 'none';
+					document.getElementById('quizQuestionBox').style.display = 'none';
+				  }
+
+				  // ====== FORTUNE ======
+				function showFortune() {
+				  if (fortuneResizeListener) {
+					window.removeEventListener('resize', fortuneResizeListener);
+					fortuneResizeListener = null;
+				  }
+
+				  // Losowanie gifa
+				  const gif = fortuneGifs[Math.floor(Math.random() * fortuneGifs.length)];
+				  const container = document.getElementById('fortuneText');
+				  document.body.classList.add('fortune-active');
+
+				  // Wstawienie tylko obrazka
+				  container.innerHTML = `
+					<div class="fortune-inner">
+					  <img id="fortuneImg" class="fortune-img" src="${gif}" alt="fortune gif">
+					</div>
+				  `;
+
+				  // Reszta zostaje – odpowiada za dopasowanie rozmiaru
+				  const img = document.getElementById('fortuneImg');
+				  function adjustFortuneImg() {
+					if (!img) return;
+					const header = document.getElementById('header');
+					const headerH = header ? header.getBoundingClientRect().height : 0;
+					const reserved = headerH + 60;
+					const maxH = Math.max(100, window.innerHeight - reserved);
+					img.style.maxHeight = maxH + 'px';
+					img.style.width = 'auto';
+					img.style.maxWidth = '100%';
+					img.style.objectFit = 'contain';
+					img.style.display = 'block';
+					img.style.margin = '0 auto';
+				  }
+				  fortuneResizeListener = adjustFortuneImg;
+				  window.addEventListener('resize', fortuneResizeListener);
+				  adjustFortuneImg();
+				}
+
+				  // ====== REBUS ======
+				  function renderRebusAnswer(answer) {
+					const container = document.getElementById("rebusAnswer");
+					container.innerHTML = "";
+					const words = answer.split(" ");
+					words.forEach(word => {
+					  const wordDiv = document.createElement("div");
+					  wordDiv.classList.add("rebusWord");
+					  for (let i = 0; i < word.length; i++) {
+						const input = document.createElement("input");
+						input.type = "text";
+						input.maxLength = 1;
+						input.classList.add("rebusLetter");
+						input.addEventListener("input", function () { if (this.value && this.nextElementSibling) this.nextElementSibling.focus(); });
+						input.addEventListener("keydown", function (e) { if (e.key === "Backspace" && !this.value && this.previousElementSibling) this.previousElementSibling.focus(); });
+						wordDiv.appendChild(input);
+					  }
+					  container.appendChild(wordDiv);
+					});
+					const firstInput = container.querySelector(".rebusLetter");
+					if (firstInput) firstInput.focus();
+				  }
+
+				  function showRebus() {
+					const rebusy = rebusData[currentLang] || rebusData["pl"];
+					const random = rebusy[Math.floor(Math.random() * rebusy.length)];
+					currentRebusInstance = random;
+					const imgEl = document.getElementById("rebusImage");
+					const hintImgEl = document.getElementById("rebusHintImg");
+					const msgEl = document.getElementById("rebusMessage");
+					if (imgEl) imgEl.src = random.rebus;
+					if (hintImgEl) { hintImgEl.src = random.hint; hintImgEl.style.display = "block"; }
+					renderRebusAnswer(random.answer);
+					if (msgEl) { msgEl.textContent = ""; msgEl.className = ""; }
+				  }
+
+				  function checkRebus() {
+					if (!currentRebusInstance) return;
+					const msgEl = document.getElementById("rebusMessage");
+					const letters = Array.from(document.querySelectorAll("#rebusAnswer .rebusLetter")).map(inp => inp.value.toLowerCase()).join("");
+					const expected = currentRebusInstance.answer.replace(/\s+/g, "").toLowerCase();
+					if (letters === expected) { msgEl.textContent = "🎉Gratulacje!🎉"; msgEl.className = "correct"; } 
+					else { msgEl.textContent = "❌Spróbuj ponownie❌"; msgEl.className = ""; }
+				  }
+
+				  (function attachRebusListeners() {
+					const btn = document.getElementById("rebusCheckBtn");
+					if (btn) btn.addEventListener("click", checkRebus);
+				  })();
+
+				  // ====== START ======
+				  window.addEventListener('load', () => { setLanguage(currentLang); goHome(); });
+				</script>
+		</body>
+</html>
